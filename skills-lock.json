@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "skills": {
+    "css-animation-creator": {
+      "source": "OneWave-AI/claude-skills",
+      "sourceType": "github",
+      "skillPath": "css-animation-creator/SKILL.md",
+      "computedHash": "6fd6576c6645c5ce8dd0c0a760853e1f8c9eb312e572ea8c0e24e636f2d7e140"
+    },
+    "motion-design": {
+      "source": "LottieFiles/motion-design-skill",
+      "sourceType": "github",
+      "skillPath": "skills/motion-design/SKILL.md",
+      "computedHash": "bf661a366f1a51e6ccee48f1b3addbc2e5b1bf69321d99157619fd4a52c1e0d7"
+    }
+  }
+}

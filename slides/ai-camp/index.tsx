@@ -2359,12 +2359,91 @@ const Slide10_RevenueModels: Page = () => {
   ];
 
   return (
-    <SlideContainer>
+    <SlideContainer style={{ gap: "26px" }}>
       <SlideHeader
         tag="DAY 01 // MONETIZATION"
-        title="4 Practical Revenue Models."
-        subtitle="Real commercial models built on AI leverage."
+        title="Take Your Piece: 4 Revenue Models."
+        subtitle="Big companies build the infrastructure. You capture value at the application layer."
       />
+
+      {/* Merged Bridge: Trillions in Infrastructure -> Your Share */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 44px 1.25fr",
+          gap: "14px",
+          alignItems: "center",
+          width: "100%",
+        }}
+      >
+        <div
+          style={{
+            backgroundColor: COLORS.SURFACE,
+            border: `1px solid ${COLORS.BORDER}`,
+            padding: "16px 24px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "14px",
+              fontWeight: 700,
+              color: COLORS.MUTED,
+            }}
+          >
+            INFRASTRUCTURE LAYER
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: "22px",
+              fontWeight: 800,
+              color: COLORS.TEXT,
+            }}
+          >
+            Trillions in Chips & Cloud
+          </span>
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <ArrowRight size={28} color={COLORS.ACCENT} />
+        </div>
+
+        <div
+          style={{
+            backgroundColor: "#FFF0EE",
+            border: `2px solid ${COLORS.ACCENT}`,
+            padding: "16px 24px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "14px",
+              fontWeight: 700,
+              color: COLORS.ACCENT,
+            }}
+          >
+            YOUR LAYER // REAL WORK
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: "22px",
+              fontWeight: 800,
+              color: COLORS.ACCENT,
+            }}
+          >
+            Capture Your Share with 4 Models
+          </span>
+        </div>
+      </div>
 
       <div
         style={{
@@ -2783,6 +2862,1871 @@ const Slide12_LiveDemo: Page = () => {
             </div>
           </Step>
         </Steps>
+      </div>
+    </SlideContainer>
+  );
+};
+
+// ===========================================================================
+// DAY 01 ADDITIONS (Retention-First Flow & Interactive Modules)
+// ===========================================================================
+
+function SectionDividerSlide({
+  eyebrow,
+  title,
+  subtitle,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}) {
+  return (
+    <SlideContainer>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "flex-start",
+          gap: "28px",
+          maxWidth: "1480px",
+        }}
+      >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "12px",
+            padding: "10px 18px",
+            backgroundColor: "#FFF0EE",
+            border: `2px solid ${COLORS.ACCENT}`,
+            fontFamily: FONTS.mono,
+            fontSize: "20px",
+            fontWeight: 700,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            color: COLORS.ACCENT,
+          }}
+        >
+          <span
+            style={{
+              width: "10px",
+              height: "10px",
+              backgroundColor: COLORS.ACCENT,
+              display: "inline-block",
+            }}
+          />
+          {eyebrow}
+        </div>
+
+        <h1
+          style={{
+            margin: 0,
+            fontFamily: FONTS.heading,
+            fontSize: "92px",
+            fontWeight: 800,
+            lineHeight: 1.06,
+            letterSpacing: "-0.03em",
+            color: COLORS.TEXT,
+          }}
+        >
+          {title}
+        </h1>
+
+        <div
+          style={{
+            width: "140px",
+            height: "6px",
+            backgroundColor: COLORS.ACCENT,
+          }}
+        />
+
+        <p
+          style={{
+            margin: 0,
+            fontFamily: FONTS.body,
+            fontSize: "34px",
+            fontWeight: 500,
+            lineHeight: 1.35,
+            color: COLORS.MUTED,
+            maxWidth: "1100px",
+          }}
+        >
+          {subtitle}
+        </p>
+      </div>
+    </SlideContainer>
+  );
+}
+
+// Slide 0A: Cold Open Cover (Minimalist Light Swiss Grid)
+const Slide0A_ColdOpen: Page = () => {
+  return (
+    <SlideContainer style={{ justifyContent: "space-between" }}>
+      {/* Top Bar */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          width: "100%",
+        }}
+      >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "10px",
+            fontFamily: FONTS.mono,
+            fontSize: "18px",
+            fontWeight: 700,
+            letterSpacing: "0.1em",
+            color: COLORS.ACCENT,
+          }}
+        >
+          <span
+            style={{
+              width: "10px",
+              height: "10px",
+              backgroundColor: COLORS.ACCENT,
+              display: "inline-block",
+            }}
+          />
+          AI CAMP // LECTURE 01
+        </div>
+
+        <MonoPill color="#FFFFFF" bg={COLORS.ACCENT} border={COLORS.ACCENT}>
+          <Radio size={15} />
+          LIVE TEASER FIRST — SWITCH TO DEMO
+        </MonoPill>
+      </div>
+
+      {/* Hero Statement */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
+        <h1
+          style={{
+            margin: 0,
+            fontFamily: FONTS.heading,
+            fontSize: "164px",
+            fontWeight: 800,
+            lineHeight: 0.96,
+            letterSpacing: "-0.04em",
+            color: COLORS.TEXT,
+          }}
+        >
+          AI Camp
+        </h1>
+        <div
+          style={{
+            width: "160px",
+            height: "6px",
+            backgroundColor: COLORS.ACCENT,
+          }}
+        />
+        <p
+          style={{
+            margin: 0,
+            fontFamily: FONTS.body,
+            fontSize: "44px",
+            fontWeight: 500,
+            lineHeight: 1.25,
+            color: COLORS.MUTED,
+            maxWidth: "1200px",
+          }}
+        >
+          From Chat User to System Builder in 5 Days.
+        </p>
+      </div>
+
+      {/* Minimal Bottom Accent Bar */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderTop: `1px solid ${COLORS.BORDER}`,
+          paddingTop: "24px",
+          width: "100%",
+          fontFamily: FONTS.mono,
+          fontSize: "16px",
+          fontWeight: 600,
+          color: COLORS.MUTED,
+          letterSpacing: "0.08em",
+        }}
+      >
+        <span>LEVERAGE · ECONOMICS · REAL REVENUE</span>
+        <span>ZERO CODE REQUIRED</span>
+      </div>
+    </SlideContainer>
+  );
+};
+
+// Slide 3B: Interactive Multiplier Rule (Skill x AI = Output)
+const Slide3B_MultiplierRule: Page = () => {
+  const [skill, setSkill] = useState(0);
+  const output = skill * 10;
+  const isZero = skill === 0;
+
+  return (
+    <SlideContainer>
+      <SlideHeader
+        tag="AI CAMP // GROUND RULE"
+        title="The AI Multiplier Rule."
+        subtitle="AI multiplies your skill. It does not replace real work."
+      />
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "0.95fr 1.15fr",
+          gap: "32px",
+          width: "100%",
+        }}
+      >
+        {/* Left: Interactive Skill Selector */}
+        <div
+          style={{
+            backgroundColor: COLORS.SURFACE,
+            border: `1px solid ${COLORS.BORDER}`,
+            padding: "40px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            height: "440px",
+            boxSizing: "border-box",
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            <span
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: "15px",
+                fontWeight: 700,
+                color: COLORS.MUTED,
+                letterSpacing: "0.08em",
+              }}
+            >
+              SELECT YOUR SKILL LEVEL (0 – 10)
+            </span>
+            <div
+              style={{
+                fontFamily: FONTS.heading,
+                fontSize: "64px",
+                fontWeight: 800,
+                color: isZero ? COLORS.MUTED : COLORS.ACCENT_2,
+                lineHeight: 1,
+              }}
+            >
+              Skill: {skill}
+            </div>
+          </div>
+
+          <input
+            type="range"
+            min={0}
+            max={10}
+            step={1}
+            value={skill}
+            onChange={(e) => setSkill(Number(e.target.value))}
+            aria-label="Skill Level"
+            style={{
+              width: "100%",
+              accentColor: COLORS.ACCENT,
+              cursor: "pointer",
+              height: "12px",
+            }}
+          />
+
+          <div style={{ display: "flex", gap: "12px" }}>
+            <button
+              type="button"
+              onClick={() => setSkill(0)}
+              style={{
+                flex: 1,
+                padding: "14px 16px",
+                fontFamily: FONTS.mono,
+                fontSize: "15px",
+                fontWeight: 700,
+                cursor: "pointer",
+                backgroundColor: skill === 0 ? COLORS.TEXT : "#FFFFFF",
+                color: skill === 0 ? "#FFFFFF" : COLORS.TEXT,
+                border: `1px solid ${COLORS.BORDER}`,
+              }}
+            >
+              0 (NO SKILL)
+            </button>
+            <button
+              type="button"
+              onClick={() => setSkill(5)}
+              style={{
+                flex: 1,
+                padding: "14px 16px",
+                fontFamily: FONTS.mono,
+                fontSize: "15px",
+                fontWeight: 700,
+                cursor: "pointer",
+                backgroundColor: skill === 5 ? COLORS.ACCENT_2 : "#FFFFFF",
+                color: skill === 5 ? "#FFFFFF" : COLORS.TEXT,
+                border: `1px solid ${COLORS.BORDER}`,
+              }}
+            >
+              5 (LEARNER)
+            </button>
+            <button
+              type="button"
+              onClick={() => setSkill(10)}
+              style={{
+                flex: 1,
+                padding: "14px 16px",
+                fontFamily: FONTS.mono,
+                fontSize: "15px",
+                fontWeight: 700,
+                cursor: "pointer",
+                backgroundColor: skill === 10 ? COLORS.ACCENT : "#FFFFFF",
+                color: skill === 10 ? "#FFFFFF" : COLORS.TEXT,
+                border: `1px solid ${COLORS.BORDER}`,
+              }}
+            >
+              10 (OPERATOR)
+            </button>
+          </div>
+        </div>
+
+        {/* Right: Live Equation Result */}
+        <div
+          style={{
+            backgroundColor: "#FFFFFF",
+            border: `2px solid ${isZero ? COLORS.BORDER : COLORS.ACCENT}`,
+            padding: "40px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            height: "440px",
+            boxSizing: "border-box",
+            boxShadow: isZero ? "none" : "0 14px 36px rgba(255, 59, 48, 0.1)",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "15px",
+              fontWeight: 700,
+              color: isZero ? COLORS.MUTED : COLORS.ACCENT,
+              letterSpacing: "0.08em",
+            }}
+          >
+            LIVE OUTPUT EQUATION
+          </span>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "baseline",
+              gap: "20px",
+              fontFamily: FONTS.heading,
+              fontSize: "76px",
+              fontWeight: 800,
+              lineHeight: 1,
+            }}
+          >
+            <span style={{ color: COLORS.TEXT }}>{skill}</span>
+            <span style={{ color: COLORS.MUTED, fontSize: "48px" }}>×</span>
+            <span style={{ color: COLORS.ACCENT }}>10x</span>
+            <span style={{ color: COLORS.MUTED, fontSize: "48px" }}>=</span>
+            <span style={{ color: isZero ? COLORS.MUTED : COLORS.ACCENT }}>
+              {output}
+            </span>
+          </div>
+
+          <div
+            style={{
+              width: "100%",
+              height: "18px",
+              backgroundColor: COLORS.SURFACE,
+              border: `1px solid ${COLORS.BORDER}`,
+            }}
+          >
+            <div
+              style={{
+                width: `${output}%`,
+                height: "100%",
+                backgroundColor: isZero ? COLORS.MUTED : COLORS.ACCENT,
+                transition: "width 240ms ease",
+              }}
+            />
+          </div>
+
+          <p
+            style={{
+              margin: 0,
+              fontFamily: FONTS.body,
+              fontSize: "26px",
+              fontWeight: 600,
+              color: COLORS.TEXT,
+              lineHeight: 1.35,
+            }}
+          >
+            {isZero
+              ? "Zero skill times AI equals zero. Build real judgment first."
+              : `Real skill times AI produces ${output} units of leverage. No code required.`}
+          </p>
+        </div>
+      </div>
+    </SlideContainer>
+  );
+};
+
+// Slide 5B: Section Divider — Part 01
+const Slide5B_Part1Divider: Page = () => (
+  <SectionDividerSlide
+    eyebrow="Part 01 // Beyond Technology"
+    title="AI Is Not a Software Update. It Is a Power Shift."
+    subtitle="See how AI changes careers, markets, and economic power."
+  />
+);
+
+function ShiftCard({
+  num,
+  title,
+  desc,
+  icon: Icon,
+  active,
+  onSelect,
+}: {
+  num: string;
+  title: string;
+  desc: string;
+  icon: LucideIcon;
+  active: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      style={{
+        backgroundColor: active ? "#FFFFFF" : COLORS.SURFACE,
+        border: `2px solid ${active ? COLORS.ACCENT : COLORS.BORDER}`,
+        padding: "32px",
+        height: "300px",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        textAlign: "left",
+        cursor: "pointer",
+        boxShadow: active ? "0 12px 28px rgba(255, 59, 48, 0.1)" : "none",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          width: "100%",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: "22px",
+            fontWeight: 800,
+            color: active ? COLORS.ACCENT : COLORS.MUTED,
+          }}
+        >
+          {num}
+        </span>
+        <Icon size={28} color={active ? COLORS.ACCENT : COLORS.TEXT} />
+      </div>
+
+      <div>
+        <h3
+          style={{
+            margin: "0 0 10px 0",
+            fontFamily: FONTS.heading,
+            fontSize: "30px",
+            fontWeight: 800,
+            color: COLORS.TEXT,
+          }}
+        >
+          {title}
+        </h3>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: FONTS.body,
+            fontSize: "21px",
+            lineHeight: 1.35,
+            color: COLORS.MUTED,
+          }}
+        >
+          {desc}
+        </p>
+      </div>
+    </button>
+  );
+}
+
+// Slide 5C: The Invisible Shift in Daily Life (Interactive Inspector)
+const Slide5C_InvisibleShift: Page = () => {
+  const [active, setActive] = useState<"hiring" | "attention" | "operations">(
+    "hiring"
+  );
+
+  const details = {
+    hiring: {
+      sees: "You upload a PDF resume to a job portal.",
+      layer: "AI ranks keywords, filters gaps, and scores fit in seconds.",
+      impact: "Algorithms screen CVs before humans read them.",
+    },
+    attention: {
+      sees: "You publish a video, post, or product page.",
+      layer: "Recommendation models predict watch time and clicks.",
+      impact: "AI decides which content gets seen.",
+    },
+    operations: {
+      sees: "A customer sends a support ticket or inquiry.",
+      layer: "AI drafts replies, updates CRM rows, and summarizes reports.",
+      impact: "Entry-level marketing, support, and admin tasks automate fast.",
+    },
+  }[active];
+
+  return (
+    <SlideContainer>
+      <SlideHeader
+        tag="DAY 01 // ECONOMIC POWER"
+        title="AI Is Already Running Behind the Scenes."
+        subtitle="Select each area to inspect the hidden AI layer."
+      />
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gap: "24px",
+          width: "100%",
+        }}
+      >
+        <ShiftCard
+          num="01"
+          title="Hiring"
+          desc="Algorithms screen CVs before humans read them."
+          icon={Briefcase}
+          active={active === "hiring"}
+          onSelect={() => setActive("hiring")}
+        />
+        <ShiftCard
+          num="02"
+          title="Attention"
+          desc="AI decides which content gets seen."
+          icon={Radio}
+          active={active === "attention"}
+          onSelect={() => setActive("attention")}
+        />
+        <ShiftCard
+          num="03"
+          title="Operations"
+          desc="Entry-level marketing, support, and admin tasks automate fast."
+          icon={Cpu}
+          active={active === "operations"}
+          onSelect={() => setActive("operations")}
+        />
+      </div>
+
+      {/* Interactive Hidden Layer Inspector */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1.2fr 1fr",
+          gap: "20px",
+          backgroundColor: "#09090B",
+          color: "#FFFFFF",
+          padding: "28px 32px",
+          width: "100%",
+          boxSizing: "border-box",
+        }}
+      >
+        <div>
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "13px",
+              fontWeight: 700,
+              color: "#A1A1AA",
+            }}
+          >
+            WHAT YOU SEE
+          </span>
+          <p
+            style={{
+              margin: "8px 0 0 0",
+              fontFamily: FONTS.body,
+              fontSize: "20px",
+              color: "#FFFFFF",
+              lineHeight: 1.35,
+            }}
+          >
+            {details.sees}
+          </p>
+        </div>
+
+        <div
+          style={{
+            borderLeft: "1px solid #27272A",
+            borderRight: "1px solid #27272A",
+            padding: "0 24px",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "13px",
+              fontWeight: 700,
+              color: COLORS.ACCENT,
+            }}
+          >
+            HIDDEN AI LAYER
+          </span>
+          <p
+            style={{
+              margin: "8px 0 0 0",
+              fontFamily: FONTS.body,
+              fontSize: "20px",
+              color: "#FFFFFF",
+              lineHeight: 1.35,
+            }}
+          >
+            {details.layer}
+          </p>
+        </div>
+
+        <div>
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "13px",
+              fontWeight: 700,
+              color: "#60A5FA",
+            }}
+          >
+            REALITY
+          </span>
+          <p
+            style={{
+              margin: "8px 0 0 0",
+              fontFamily: FONTS.body,
+              fontSize: "20px",
+              color: "#FFFFFF",
+              lineHeight: 1.35,
+            }}
+          >
+            {details.impact}
+          </p>
+        </div>
+      </div>
+    </SlideContainer>
+  );
+};
+
+// Slide 7B: The New Economic Equation (Interactive Comparison)
+const Slide7B_EconomicEquation: Page = () => {
+  const [focus, setFocus] = useState<"old" | "ai">("ai");
+
+  return (
+    <SlideContainer>
+      <SlideHeader
+        tag="DAY 01 // ECONOMIC EQUATION"
+        title="Why Countries and Solo Operators Race for AI."
+        subtitle="Click either economy model to compare how output scales."
+      />
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "28px",
+          width: "100%",
+        }}
+      >
+        {/* Left: Old Economy */}
+        <button
+          type="button"
+          onClick={() => setFocus("old")}
+          style={{
+            backgroundColor: focus === "old" ? "#FFFFFF" : COLORS.SURFACE,
+            border: `2px solid ${focus === "old" ? COLORS.TEXT : COLORS.BORDER}`,
+            padding: "40px",
+            height: "360px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            textAlign: "left",
+            cursor: "pointer",
+            opacity: focus === "old" ? 1 : 0.72,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              width: "100%",
+            }}
+          >
+            <MonoPill>OLD ECONOMY</MonoPill>
+            <Users size={28} color={COLORS.MUTED} />
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: "42px",
+              fontWeight: 800,
+              lineHeight: 1.15,
+              color: COLORS.TEXT,
+            }}
+          >
+            Output = Hours Worked × Headcount
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONTS.body,
+              fontSize: "22px",
+              color: COLORS.MUTED,
+            }}
+          >
+            Growth stops when your team runs out of hours.
+          </div>
+        </button>
+
+        {/* Right: AI Economy */}
+        <button
+          type="button"
+          onClick={() => setFocus("ai")}
+          style={{
+            backgroundColor: focus === "ai" ? "#FFFFFF" : COLORS.SURFACE,
+            border: `2px solid ${focus === "ai" ? COLORS.ACCENT : COLORS.BORDER}`,
+            padding: "40px",
+            height: "360px",
+            boxSizing: "border-box",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            textAlign: "left",
+            cursor: "pointer",
+            boxShadow:
+              focus === "ai" ? "0 16px 36px rgba(255, 59, 48, 0.12)" : "none",
+            opacity: focus === "ai" ? 1 : 0.72,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              width: "100%",
+            }}
+          >
+            <MonoPill color="#FFFFFF" bg={COLORS.ACCENT} border={COLORS.ACCENT}>
+              AI ECONOMY
+            </MonoPill>
+            <Zap size={28} color={COLORS.ACCENT} />
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: "42px",
+              fontWeight: 800,
+              lineHeight: 1.15,
+              color: COLORS.ACCENT,
+            }}
+          >
+            Output = Judgment × Systems
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONTS.body,
+              fontSize: "22px",
+              color: COLORS.TEXT,
+              fontWeight: 600,
+            }}
+          >
+            One operator deploys systems that run 24/7.
+          </div>
+        </button>
+      </div>
+
+      {/* Bottom Takeaway Bar */}
+      <div
+        style={{
+          backgroundColor: "#09090B",
+          color: "#FFFFFF",
+          padding: "24px 36px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          width: "100%",
+          boxSizing: "border-box",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: FONTS.heading,
+            fontSize: "28px",
+            fontWeight: 800,
+          }}
+        >
+          Fortune 500 leverage now costs $0–$20/month in your browser.
+        </span>
+        <MonoPill color="#FFFFFF" bg={COLORS.ACCENT} border={COLORS.ACCENT}>
+          NEW BASELINE
+        </MonoPill>
+      </div>
+    </SlideContainer>
+  );
+};
+
+// Slide 9B: Section Divider — Part 02
+const Slide9B_Part2Divider: Page = () => (
+  <SectionDividerSlide
+    eyebrow="Part 02 // Practical Ways to Earn"
+    title="Four Practical Paths to Real Value."
+    subtitle="Use clear before-and-after economics instead of hype."
+  />
+);
+
+function DemoFlowNode({
+  stepNum,
+  title,
+  desc,
+  icon: Icon,
+  status,
+  active,
+}: {
+  stepNum: string;
+  title: string;
+  desc: string;
+  icon: LucideIcon;
+  status: string;
+  active: boolean;
+}) {
+  return (
+    <div
+      style={{
+        backgroundColor: active ? "#FFFFFF" : COLORS.SURFACE,
+        border: `2px solid ${active ? COLORS.ACCENT : COLORS.BORDER}`,
+        padding: "32px",
+        height: "310px",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        boxShadow: active ? "0 14px 32px rgba(255, 59, 48, 0.14)" : "none",
+        transition: "border-color 220ms ease, box-shadow 220ms ease",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: "16px",
+            fontWeight: 800,
+            color: active ? COLORS.ACCENT : COLORS.MUTED,
+          }}
+        >
+          {stepNum}
+        </span>
+        <Icon size={30} color={active ? COLORS.ACCENT : COLORS.TEXT} />
+      </div>
+
+      <div>
+        <h3
+          style={{
+            margin: "0 0 10px 0",
+            fontFamily: FONTS.heading,
+            fontSize: "30px",
+            fontWeight: 800,
+            color: COLORS.TEXT,
+          }}
+        >
+          {title}
+        </h3>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: FONTS.body,
+            fontSize: "21px",
+            color: COLORS.MUTED,
+            lineHeight: 1.35,
+          }}
+        >
+          {desc}
+        </p>
+      </div>
+
+      <div
+        style={{
+          fontFamily: FONTS.mono,
+          fontSize: "14px",
+          fontWeight: 700,
+          color: active ? COLORS.ACCENT : COLORS.MUTED,
+        }}
+      >
+        {status}
+      </div>
+    </div>
+  );
+}
+
+// Slide 12B: Live End-of-Camp Demonstration (Interactive 3-Node Flow)
+const Slide12B_LiveDemoFlow: Page = () => {
+  const [stage, setStage] = useState<0 | 1 | 2 | 3>(0);
+  const timersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
+
+  const runSimulation = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+    setStage(1);
+    timersRef.current.push(window.setTimeout(() => setStage(2), 900));
+    timersRef.current.push(window.setTimeout(() => setStage(3), 1800));
+  };
+
+  const tickerText = [
+    "READY // Click Simulate Inquiry or switch to the live Lovable storefront.",
+    "STEP 01 // POST /webhook/inquiry { customer: 'Sara', item: 'Mirage Hoodie' }",
+    "STEP 02 // AI Agent classifies intent: 'ORDER_VIP' and drafts custom reply.",
+    "STEP 03 // Row logged to Google Sheets + instant reply sent in 1.8s.",
+  ][stage];
+
+  return (
+    <SlideContainer>
+      <SlideHeader
+        tag="DAY 01 // LIVE DEMO ARCHITECTURE"
+        title="Live Demo: Website to AI Workflow."
+        subtitle="Submit one inquiry on Lovable and watch n8n execute in real time."
+      />
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 48px 1fr 48px 1fr",
+          gap: "12px",
+          alignItems: "center",
+          width: "100%",
+        }}
+      >
+        <DemoFlowNode
+          stepNum="NODE 01 // FRONTEND"
+          title="Lovable Storefront"
+          desc="Customer submits inquiry on the live brand site."
+          icon={Globe}
+          status={stage >= 1 ? "ACTIVE // PAYLOAD SENT" : "WAITING FOR INPUT"}
+          active={stage === 1}
+        />
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <ArrowRight
+            size={34}
+            color={stage >= 2 ? COLORS.ACCENT : COLORS.MUTED}
+          />
+        </div>
+
+        <DemoFlowNode
+          stepNum="NODE 02 // AI BRAIN"
+          title="n8n Webhook"
+          desc="AI classifies the request and drafts the reply."
+          icon={Webhook}
+          status={stage >= 2 ? "ACTIVE // JSON PARSED" : "STANDBY"}
+          active={stage === 2}
+        />
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <ArrowRight
+            size={34}
+            color={stage >= 3 ? COLORS.ACCENT : COLORS.MUTED}
+          />
+        </div>
+
+        <DemoFlowNode
+          stepNum="NODE 03 // OUTPUT"
+          title="Instant Action"
+          desc="System logs data and responds live automatically."
+          icon={CheckCircle}
+          status={stage === 3 ? "COMPLETE // 1.8s LATENCY" : "STANDBY"}
+          active={stage === 3}
+        />
+      </div>
+
+      {/* Interactive Simulation Bar */}
+      <div
+        style={{
+          backgroundColor: "#09090B",
+          color: "#FFFFFF",
+          padding: "22px 28px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "24px",
+          width: "100%",
+          boxSizing: "border-box",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: "18px",
+            color: stage === 3 ? "#4ADE80" : "#E4E4E7",
+          }}
+        >
+          {tickerText}
+        </span>
+
+        <div style={{ display: "flex", gap: "12px", flexShrink: 0 }}>
+          <button
+            type="button"
+            onClick={runSimulation}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              padding: "12px 22px",
+              backgroundColor: COLORS.ACCENT,
+              border: "none",
+              color: "#FFFFFF",
+              fontFamily: FONTS.mono,
+              fontSize: "15px",
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            <Zap size={16} />
+            SIMULATE INQUIRY
+          </button>
+
+          {stage > 0 && (
+            <button
+              type="button"
+              onClick={() => setStage(0)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                padding: "12px 16px",
+                backgroundColor: "transparent",
+                border: "1px solid #3F3F46",
+                color: "#A1A1AA",
+                fontFamily: FONTS.mono,
+                fontSize: "14px",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              <RotateCcw size={15} />
+              RESET
+            </button>
+          )}
+        </div>
+      </div>
+    </SlideContainer>
+  );
+};
+
+// Slide 12C: Closing & Day 2 Cliffhanger (Light Swiss Grid + Interactive Lazy Prompt Test)
+const Slide12C_Day1Cliffhanger: Page = () => {
+  const [showFailure, setShowFailure] = useState(false);
+
+  return (
+    <SlideContainer style={{ justifyContent: "space-between" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <MonoPill color={COLORS.TEXT} bg={COLORS.SURFACE} border={COLORS.BORDER}>
+          DAY 01 // CLOSING & DAY 02 PREVIEW
+        </MonoPill>
+        <MonoPill color="#FFFFFF" bg={COLORS.ACCENT} border={COLORS.ACCENT}>
+          NEXT: LECTURE 02
+        </MonoPill>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <h1
+          style={{
+            margin: 0,
+            fontFamily: FONTS.heading,
+            fontSize: "86px",
+            fontWeight: 800,
+            lineHeight: 1.04,
+            letterSpacing: "-0.03em",
+            color: COLORS.TEXT,
+            maxWidth: "1500px",
+          }}
+        >
+          Why 90% of People Get Garbage from AI.
+        </h1>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: FONTS.body,
+            fontSize: "32px",
+            fontWeight: 500,
+            lineHeight: 1.35,
+            color: COLORS.MUTED,
+            maxWidth: "1300px",
+          }}
+        >
+          Tomorrow: Inside the LLM Brain, the 5-Part Prompt Framework, and
+          NotebookLM.
+        </p>
+      </div>
+
+      {/* Bottom 2-Column Strip: Micro-Homework + Interactive Lazy Prompt Demo */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1.15fr",
+          gap: "24px",
+          width: "100%",
+        }}
+      >
+        <div
+          style={{
+            backgroundColor: "#FFFFFF",
+            border: `2px solid ${COLORS.ACCENT}`,
+            padding: "28px 32px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: "12px",
+            boxShadow: "0 12px 28px rgba(255, 59, 48, 0.08)",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "15px",
+              fontWeight: 700,
+              color: COLORS.ACCENT,
+              letterSpacing: "0.08em",
+            }}
+          >
+            MICRO-HOMEWORK FOR TOMORROW
+          </span>
+          <p
+            style={{
+              margin: 0,
+              fontFamily: FONTS.heading,
+              fontSize: "28px",
+              fontWeight: 700,
+              lineHeight: 1.3,
+              color: COLORS.TEXT,
+            }}
+          >
+            Bring one brand idea or one repetitive task you want to automate.
+          </p>
+        </div>
+
+        <div
+          style={{
+            backgroundColor: COLORS.SURFACE,
+            border: `1px solid ${showFailure ? COLORS.ACCENT : COLORS.BORDER}`,
+            padding: "28px 32px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: "16px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: "14px",
+                fontWeight: 700,
+                color: showFailure ? COLORS.ACCENT : COLORS.MUTED,
+              }}
+            >
+              {showFailure
+                ? "OUTPUT BROKEN // HALLUCINATION DETECTED"
+                : "LAZY PROMPT TEST // CLIFFHANGER"}
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowFailure((v) => !v)}
+              style={{
+                padding: "8px 16px",
+                backgroundColor: showFailure ? COLORS.TEXT : COLORS.ACCENT,
+                border: "none",
+                color: "#FFFFFF",
+                fontFamily: FONTS.mono,
+                fontSize: "13px",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {showFailure ? "RESET" : "RUN LAZY PROMPT"}
+            </button>
+          </div>
+
+          <div
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "19px",
+              lineHeight: 1.4,
+              color: showFailure ? COLORS.ACCENT : COLORS.TEXT,
+            }}
+          >
+            {showFailure
+              ? '"Sure! Launching UrbanVibe Co. (est. 2019) with 400% ROI..." — Fake facts, generic copy, zero structure.'
+              : 'Prompt: "Make me a clothing brand and marketing plan."'}
+          </div>
+        </div>
+      </div>
+    </SlideContainer>
+  );
+};
+
+type AiToolId =
+  | "lovable"
+  | "cursor"
+  | "leonardo"
+  | "midjourney"
+  | "gemini"
+  | "chatgpt"
+  | "n8n"
+  | "make";
+
+function ToolBrandIcon({ tool }: { tool: AiToolId }) {
+  switch (tool) {
+    case "lovable":
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 21s-7.5-4.7-9.2-9.2C1.6 8.6 3.7 5 7.2 5c2 0 3.7 1.1 4.8 2.7C13.1 6.1 14.8 5 16.8 5c3.5 0 5.6 3.6 4.4 6.8C19.5 16.3 12 21 12 21z"
+            fill="#FF3B6B"
+          />
+        </svg>
+      );
+    case "cursor":
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 3l16 8.5-7.2 2.3L10.5 21 4 3z" fill="#09090B" />
+        </svg>
+      );
+    case "leonardo":
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <polygon points="12,2 21,9 17.5,21 6.5,21 3,9" fill="#8B5CF6" />
+          <circle cx="12" cy="12" r="3.2" fill="#FFFFFF" />
+        </svg>
+      );
+    case "midjourney":
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M5 17C8 12 10 7 10 4c4 3 6 8 6 13H5z" fill="#2563EB" />
+          <path d="M13 17c2-3 3.5-6.5 4-9 2 2.5 3 5.5 3 9h-7z" fill="#60A5FA" />
+          <path d="M3 19.5h18" stroke="#09090B" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "gemini":
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 2c1.2 5.4 4.6 8.8 10 10-5.4 1.2-8.8 4.6-10 10-1.2-5.4-4.6-8.8-10-10 5.4-1.2 8.8-4.6 10-10z"
+            fill="#2563EB"
+          />
+        </svg>
+      );
+    case "chatgpt":
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="#10A37F" strokeWidth="2.2" />
+          <circle cx="12" cy="12" r="3.5" fill="#10A37F" />
+        </svg>
+      );
+    case "n8n":
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 12h6m0 0l4-4m-4 4l4 4" stroke="#EA4B71" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="5" cy="12" r="2.8" fill="#EA4B71" />
+          <circle cx="12" cy="12" r="2.5" fill="#EA4B71" />
+          <circle cx="18" cy="7.5" r="2.8" fill="#EA4B71" />
+          <circle cx="18" cy="16.5" r="2.8" fill="#EA4B71" />
+        </svg>
+      );
+    case "make":
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="6" width="4.5" height="12" rx="1" fill="#6D28D9" />
+          <rect x="9.75" y="4" width="4.5" height="16" rx="1" fill="#7C3AED" />
+          <rect x="16.5" y="7" width="4.5" height="11" rx="1" fill="#9333EA" />
+        </svg>
+      );
+  }
+}
+
+function ToolBadge({ tool, label }: { tool: AiToolId; label: string }) {
+  return (
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "7px",
+        padding: "6px 11px",
+        backgroundColor: COLORS.SURFACE,
+        border: `1px solid ${COLORS.BORDER}`,
+        fontFamily: FONTS.mono,
+        fontSize: "13px",
+        fontWeight: 700,
+        color: COLORS.TEXT,
+      }}
+    >
+      <ToolBrandIcon tool={tool} />
+      <span>{label}</span>
+    </div>
+  );
+}
+
+function RoleCostCard({
+  role,
+  oldTask,
+  oldCost,
+  aiTool,
+  aiCost,
+  icon: Icon,
+  aiMode,
+  primaryTool,
+  primaryLabel,
+  secondaryTool,
+  secondaryLabel,
+}: {
+  role: string;
+  oldTask: string;
+  oldCost: string;
+  aiTool: string;
+  aiCost: string;
+  icon: LucideIcon;
+  aiMode: boolean;
+  primaryTool: AiToolId;
+  primaryLabel: string;
+  secondaryTool: AiToolId;
+  secondaryLabel: string;
+}) {
+  return (
+    <div
+      style={{
+        backgroundColor: aiMode ? "#FFFFFF" : COLORS.SURFACE,
+        border: `2px solid ${aiMode ? COLORS.ACCENT : COLORS.BORDER}`,
+        padding: "26px",
+        height: "315px",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        boxShadow: aiMode ? "0 12px 28px rgba(255, 59, 48, 0.08)" : "none",
+        transition: "border-color 220ms ease, background-color 220ms ease",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: "14px",
+            fontWeight: 700,
+            color: aiMode ? COLORS.ACCENT : COLORS.MUTED,
+            letterSpacing: "0.06em",
+          }}
+        >
+          {aiMode ? "AI REPLACED" : "TRADITIONAL"}
+        </span>
+        <Icon size={26} color={aiMode ? COLORS.ACCENT : COLORS.TEXT} />
+      </div>
+
+      <div>
+        <h3
+          style={{
+            margin: "0 0 8px 0",
+            fontFamily: FONTS.heading,
+            fontSize: "26px",
+            fontWeight: 800,
+            color: COLORS.TEXT,
+          }}
+        >
+          {role}
+        </h3>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: FONTS.body,
+            fontSize: "19px",
+            lineHeight: 1.35,
+            color: COLORS.MUTED,
+          }}
+        >
+          {aiMode ? aiTool : oldTask}
+        </p>
+      </div>
+
+      {aiMode ? (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+          <ToolBadge tool={primaryTool} label={primaryLabel} />
+          <ToolBadge tool={secondaryTool} label={secondaryLabel} />
+        </div>
+      ) : null}
+
+      <div
+        style={{
+          fontFamily: FONTS.mono,
+          fontSize: "18px",
+          fontWeight: 800,
+          color: aiMode ? COLORS.ACCENT : COLORS.TEXT,
+        }}
+      >
+        {aiMode ? aiCost : oldCost}
+      </div>
+    </div>
+  );
+}
+
+// Slide 5D: What It Took to Build a Simple Business vs AI Replacement
+const Slide5D_BusinessCostVsAI: Page = () => {
+  const [aiMode, setAiMode] = useState(false);
+
+  return (
+    <SlideContainer style={{ gap: "24px" }}>
+      <SlideHeader
+        tag="DAY 01 // BUSINESS REALITY"
+        title={
+          aiMode
+            ? "Replace Most Tasks with AI."
+            : "What It Took to Build One Simple Business."
+        }
+        subtitle={
+          aiMode
+            ? "One person replaces a full team and buys back time and capital."
+            : "Before AI, launching one simple brand required specialists, time, effort, and money."
+        }
+      />
+
+      {/* Interactive Mode Switch */}
+      <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+        <button
+          type="button"
+          onClick={() => setAiMode(false)}
+          style={{
+            padding: "12px 24px",
+            fontFamily: FONTS.mono,
+            fontSize: "15px",
+            fontWeight: 700,
+            cursor: "pointer",
+            backgroundColor: !aiMode ? COLORS.TEXT : COLORS.SURFACE,
+            color: !aiMode ? "#FFFFFF" : COLORS.TEXT,
+            border: `1px solid ${!aiMode ? COLORS.TEXT : COLORS.BORDER}`,
+          }}
+        >
+          OLD WAY // FULL TEAM
+        </button>
+        <button
+          type="button"
+          onClick={() => setAiMode(true)}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            padding: "12px 24px",
+            fontFamily: FONTS.mono,
+            fontSize: "15px",
+            fontWeight: 700,
+            cursor: "pointer",
+            backgroundColor: aiMode ? COLORS.ACCENT : "#FFFFFF",
+            color: aiMode ? "#FFFFFF" : COLORS.ACCENT,
+            border: `2px solid ${COLORS.ACCENT}`,
+          }}
+        >
+          <Zap size={16} />
+          AI WAY // SOLO BUILDER
+        </button>
+      </div>
+
+      {/* 4 Explicit Role Cards */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, 1fr)",
+          gap: "20px",
+          width: "100%",
+        }}
+      >
+        <RoleCostCard
+          role="Developers"
+          oldTask="Build and maintain the storefront."
+          oldCost="$5,000+ · 3 Weeks"
+          aiTool="Lovable generates the live web app."
+          aiCost="$0–$20 · 30 Mins"
+          icon={Code2}
+          aiMode={aiMode}
+          primaryTool="lovable"
+          primaryLabel="Lovable"
+          secondaryTool="cursor"
+          secondaryLabel="Cursor"
+        />
+        <RoleCostCard
+          role="Photographers"
+          oldTask="Rent studios, models, and lighting."
+          oldCost="$3,500+ · 1 Week"
+          aiTool="Image AI creates studio product shots."
+          aiCost="$0 · 20 Mins"
+          icon={ImageIcon}
+          aiMode={aiMode}
+          primaryTool="leonardo"
+          primaryLabel="Leonardo AI"
+          secondaryTool="midjourney"
+          secondaryLabel="Midjourney"
+        />
+        <RoleCostCard
+          role="Brand & Copy"
+          oldTask="Hire agencies for naming and voice."
+          oldCost="$4,000+ · 2 Weeks"
+          aiTool="LLMs draft strategy, tone, and copy."
+          aiCost="$0 · 15 Mins"
+          icon={FileText}
+          aiMode={aiMode}
+          primaryTool="gemini"
+          primaryLabel="Gemini"
+          secondaryTool="chatgpt"
+          secondaryLabel="ChatGPT"
+        />
+        <RoleCostCard
+          role="Operations"
+          oldTask="Hire staff for support and data entry."
+          oldCost="$2,500/mo · Daily"
+          aiTool="n8n runs replies and logs 24/7."
+          aiCost="Near $0 · Instant"
+          icon={Workflow}
+          aiMode={aiMode}
+          primaryTool="n8n"
+          primaryLabel="n8n"
+          secondaryTool="make"
+          secondaryLabel="Make"
+        />
+      </div>
+
+      {/* Bottom Impact Bar */}
+      <div
+        style={{
+          backgroundColor: aiMode ? "#FFF0EE" : COLORS.SURFACE,
+          border: `2px solid ${aiMode ? COLORS.ACCENT : COLORS.BORDER}`,
+          padding: "22px 32px",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1.2fr",
+          gap: "24px",
+          alignItems: "center",
+          width: "100%",
+          boxSizing: "border-box",
+        }}
+      >
+        <div>
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "13px",
+              fontWeight: 700,
+              color: COLORS.MUTED,
+            }}
+          >
+            TOTAL TIME
+          </span>
+          <div
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: "32px",
+              fontWeight: 800,
+              color: aiMode ? COLORS.ACCENT : COLORS.TEXT,
+            }}
+          >
+            {aiMode ? "3 Hours" : "6+ Weeks"}
+          </div>
+        </div>
+
+        <div>
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "13px",
+              fontWeight: 700,
+              color: COLORS.MUTED,
+            }}
+          >
+            ESTIMATED COST
+          </span>
+          <div
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: "32px",
+              fontWeight: 800,
+              color: aiMode ? COLORS.ACCENT : COLORS.TEXT,
+            }}
+          >
+            {aiMode ? "$0 – $20 / month" : "$15,000+"}
+          </div>
+        </div>
+
+        <div
+          style={{
+            fontFamily: FONTS.body,
+            fontSize: "22px",
+            fontWeight: 600,
+            color: COLORS.TEXT,
+          }}
+        >
+          {aiMode
+            ? "AI buys back your time, effort, and capital."
+            : "Click AI WAY to replace these tasks with AI."}
+        </div>
+      </div>
+    </SlideContainer>
+  );
+};
+
+function ShareCard({
+  num,
+  title,
+  desc,
+  icon: Icon,
+}: {
+  num: string;
+  title: string;
+  desc: string;
+  icon: LucideIcon;
+}) {
+  return (
+    <div
+      style={{
+        backgroundColor: COLORS.SURFACE,
+        border: `1px solid ${COLORS.BORDER}`,
+        padding: "32px",
+        height: "240px",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: "20px",
+            fontWeight: 800,
+            color: COLORS.ACCENT,
+          }}
+        >
+          {num}
+        </span>
+        <Icon size={28} color={COLORS.TEXT} />
+      </div>
+
+      <div>
+        <h3
+          style={{
+            margin: "0 0 8px 0",
+            fontFamily: FONTS.heading,
+            fontSize: "26px",
+            fontWeight: 800,
+            color: COLORS.TEXT,
+          }}
+        >
+          {title}
+        </h3>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: FONTS.body,
+            fontSize: "20px",
+            lineHeight: 1.35,
+            color: COLORS.MUTED,
+          }}
+        >
+          {desc}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Slide 7C: Take Your Piece of the AI Economy
+const Slide7C_CaptureYourShare: Page = () => {
+  return (
+    <SlideContainer style={{ gap: "32px" }}>
+      <SlideHeader
+        tag="DAY 01 // YOUR OPPORTUNITY"
+        title="Take Your Piece of That Market."
+        subtitle="Big companies build the infrastructure. You capture value by applying AI in real work."
+      />
+
+      {/* 2-Layer Value Flow */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 56px 1.25fr",
+          gap: "16px",
+          alignItems: "center",
+          width: "100%",
+        }}
+      >
+        <div
+          style={{
+            backgroundColor: COLORS.SURFACE,
+            border: `1px solid ${COLORS.BORDER}`,
+            padding: "28px 32px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "8px",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "14px",
+              fontWeight: 700,
+              color: COLORS.MUTED,
+            }}
+          >
+            INFRASTRUCTURE LAYER
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: "34px",
+              fontWeight: 800,
+              color: COLORS.TEXT,
+            }}
+          >
+            Trillions in Chips & Cloud
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.body,
+              fontSize: "20px",
+              color: COLORS.MUTED,
+            }}
+          >
+            Tech giants fund the models and data centers.
+          </span>
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <ArrowRight size={36} color={COLORS.ACCENT} />
+        </div>
+
+        <div
+          style={{
+            backgroundColor: "#FFFFFF",
+            border: `2px solid ${COLORS.ACCENT}`,
+            padding: "28px 32px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "8px",
+            boxShadow: "0 12px 30px rgba(255, 59, 48, 0.1)",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "14px",
+              fontWeight: 700,
+              color: COLORS.ACCENT,
+            }}
+          >
+            YOUR LAYER // REAL WORK
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.heading,
+              fontSize: "34px",
+              fontWeight: 800,
+              color: COLORS.ACCENT,
+            }}
+          >
+            Capture Your Share with AI Skills
+          </span>
+          <span
+            style={{
+              fontFamily: FONTS.body,
+              fontSize: "20px",
+              color: COLORS.TEXT,
+              fontWeight: 600,
+            }}
+          >
+            Use those models to deliver faster work and build paid systems.
+          </span>
+        </div>
+      </div>
+
+      {/* 3 Explicit Ways */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gap: "24px",
+          width: "100%",
+        }}
+      >
+        <ShareCard
+          num="01"
+          title="Upgrade Your Work"
+          desc="Complete daily tasks faster and raise your career value."
+          icon={TrendingUp}
+        />
+        <ShareCard
+          num="02"
+          title="Serve Businesses"
+          desc="Sell brands, storefronts, and n8n automations to clients."
+          icon={Briefcase}
+        />
+        <ShareCard
+          num="03"
+          title="Launch Own Assets"
+          desc="Build lean online businesses with almost zero startup cost."
+          icon={DollarSign}
+        />
       </div>
     </SlideContainer>
   );
@@ -11555,6 +13499,9 @@ const Slide57_D5Closing: Page = () => (
 // ===========================================================================
 
 export const notes: string[] = [
+  // 0A: Cold Open (Dark Cover)
+  "Switch to the live teaser before introducing yourself. Show the finished Day 3 Lovable storefront and the Day 5 n8n workflow firing live. Then run the room poll: 1 if you use ChatGPT like Google, 2 if you built a system that works while you are away.",
+
   // 1: Main Title (Roadmap neutral)
   "Welcome to AI Camp. Here is our complete 5-day architectural roadmap from simple prompting to autonomous production systems.",
 
@@ -11567,32 +13514,56 @@ export const notes: string[] = [
   // 3: Audience Filter
   "Set expectations early: no theoretical math or get-rich schemes. We focus entirely on production systems for builders and operators.",
 
+  // 3B: Multiplier Rule
+  "Slide the skill meter from 0 to 10. Emphasize the multiplier rule: zero skill times AI equals zero. Real skill times AI produces 10x leverage.",
+
   // 4: Day 1 Topic Roadmap
   "Today we begin Day 1: Mindset & Leverage. Notice our highlighted position on the 5-day track.",
 
   // 5: Day 1 Outcomes
   "Here are today’s four key outcomes in simplified technical terms: compute limits, personal leverage, revenue models, and value-based arbitrage pricing.",
 
+  // 5B: Part 01 Divider
+  "Transition from the demo to why AI matters to your career and income. AI is not a software update; it is an economic power shift.",
+
+  // 5D: What It Took to Build One Simple Business vs AI Replacement
+  "Start with the business we just previewed. Traditionally, building one simple brand required developers, photographers, copywriters, time, effort, and $15,000 or more. Click AI WAY to show how AI replaces most of these tasks and buys back your time and money.",
+
+  // 5C: The Invisible Shift
+  "Click through Hiring, Attention, and Operations to show that AI is already everywhere in daily life, running behind the scenes even when you never open a chat tab.",
+
   // 6: Leaders
-  "Four industry leaders control global compute: Altman, Huang, Amodei, and Pichai. We operate at the application layer above them.",
+  "Four industry leaders control global compute: Altman, Huang, Amodei, and Pichai. Major companies are now AI-first or actively integrating AI across their workflows.",
 
   // 7: Physical Scale & Hardware Spending
   "Trillions in global capital are pouring into AI infrastructure: enterprise GPUs surged past $40,000, high-bandwidth RAM is sold out for 18 months, and chipmakers like NVIDIA and TSMC are commanding historic 75% gross margins. This unprecedented spending proves AI is the most critical modern asset.",
 
+  // 7B: New Economic Equation
+  "Look at how AI changed operations: the market no longer pays only for hours worked and headcount. It pays for judgment multiplied by systems, and Fortune 500 leverage now costs $0 to $20 per month in your browser.",
+
   // 8: Leverage Equation & Iron Triangle
-  "Classical engineering forced you to pick two between speed, cost, and quality. Autonomous AI pipelines eliminate this constraint: one builder produces high-fidelity deliverables in 3 hours with near-zero marginal cost.",
+  "Classical engineering forced you to pick two between speed, cost, and quality. With AI, you can build much larger projects and unlock all three: fast, low-cost, and high quality.",
 
   // 9: Mindset
   "Stop using single chat prompts for individual emails, images, and functions. Build autonomous pipelines like automated content engines and lead-routing webhooks that run 24 hours a day without you.",
 
-  // 10: Revenue Models
-  "Four practical revenue models: freelance delivery arbitrage, B2B workflow systems, internal enterprise cost reduction, and digital micro-SaaS products.",
+  // 9B: Part 02 Divider
+  "Move into practical value creation. Frame the next slides around clear before-and-after economics instead of hype.",
+
+  // 10: Revenue Models (Merged with Capture Your Share)
+  "You do not need to build data centers to benefit from trillions flowing into AI. Take your piece at the application layer through four practical models: freelance service arbitrage, B2B n8n automation, internal cost reduction, and digital micro-assets. Ask students which track they want to focus on this week.",
 
   // 11: Arbitrage Margin
   "The client pays $1,500 for the finished commercial outcome. Their commercial value is identical whether it took 40 hours or 4 hours. By delivering in 4 hours with AI, you capture an 85% profit margin.",
 
   // 12: Live Demo Transition
   "Switch screens now to examine our three live camp software assets: the brand studio system, the Lovable web application, and the autonomous n8n agent backend.",
+
+  // 12B: Live Demo Flow
+  "Run the simulation button or switch to the live browser demo. Submit a real inquiry on the Lovable storefront and watch the n8n workflow classify, log, and respond live.",
+
+  // 12C: Day 1 Closing & Day 2 Cliffhanger
+  "Trigger the lazy prompt test to show a broken, hallucinated response. Close with: tomorrow we open the hood, fix why it lied to us, and give you the exact system to control it.",
 
   // 13: Day 2 Topic Roadmap
   "Welcome to Day 2: LLM Mechanics and Prompt Engineering. Day 2 is highlighted on our 5-day track.",
@@ -11761,21 +13732,30 @@ export const meta: SlideMeta = {
 
 export default [
   // General Camp Introduction
+  Slide0A_ColdOpen,
   Slide1_MainTitle,
   Slide0_Instructor,
   Slide2_Deliverables,
   Slide3_Audience,
+  Slide3B_MultiplierRule,
 
   // Day 01: AI Leverage, Economics, and Revenue Generation
   Slide4_D1Roadmap,
   Slide5_D1Outcomes,
+  Slide5B_Part1Divider,
+  Slide5D_BusinessCostVsAI,
+  Slide5C_InvisibleShift,
   Slide6_Leaders,
   Slide7_PhysicalScale,
+  Slide7B_EconomicEquation,
   Slide8_LeverageEquation,
   Slide9_ConsumerVsBuilder,
+  Slide9B_Part2Divider,
   Slide10_RevenueModels,
   Slide11_ArbitrageMargin,
   Slide12_LiveDemo,
+  Slide12B_LiveDemoFlow,
+  Slide12C_Day1Cliffhanger,
 
   // Day 02: LLM Mechanics and Prompt Engineering
   Slide13_D2Roadmap,
