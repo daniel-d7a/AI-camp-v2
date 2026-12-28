@@ -59,6 +59,7 @@ import {
   FileCode,
   FileText,
   Filter,
+  FolderOpen,
   GitBranch,
   Globe,
   GraduationCap,
@@ -82,6 +83,9 @@ import {
   Network,
   Package,
   Paperclip,
+  Play,
+  Plug,
+  Plus,
   Radio,
   RotateCcw,
   Scissors,
@@ -3694,7 +3698,7 @@ const Slide7B_EconomicEquation: Page = () => {
 const Slide9B_Part2Divider: Page = () => (
   <SectionDividerSlide
     eyebrow="Part 02 // Practical Ways to Earn"
-    title="Four Practical Paths to Real Value."
+    title="How to Make Real Value with AI."
     subtitle="Use clear before-and-after economics instead of hype."
   />
 );
@@ -7344,6 +7348,1263 @@ const Slide22F_D2StudyKits: Page = () => (
     </div>
   </SlideContainer>
 );
+
+// ===========================================================================
+// DAY 02 SECTION 2.5 — AI SKILLS & MCP (Show, Don't Tell)
+// ===========================================================================
+
+// Helper: Interactive Skill Selector Card for Slide 22G
+function SkillSelectorTab({
+  label,
+  file,
+  icon: Icon,
+  active,
+  onClick,
+}: {
+  label: string;
+  file: string;
+  icon: LucideIcon;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "16px",
+        padding: "16px 24px",
+        backgroundColor: active ? COLORS.TEXT : COLORS.SURFACE,
+        color: active ? COLORS.BG : COLORS.TEXT,
+        border: `2px solid ${active ? COLORS.TEXT : COLORS.BORDER}`,
+        cursor: "pointer",
+        textAlign: "left",
+        transition: "background-color 220ms ease, border-color 220ms ease, color 220ms ease",
+        width: "100%",
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
+          width: "44px",
+          height: "44px",
+          backgroundColor: active ? COLORS.ACCENT : COLORS.BG,
+          border: `1px solid ${active ? COLORS.ACCENT : COLORS.BORDER}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+        }}
+      >
+        <Icon size={22} color={active ? COLORS.BG : COLORS.TEXT} strokeWidth={2} />
+      </div>
+      <div>
+        <div
+          style={{
+            fontFamily: FONTS.heading,
+            fontSize: "21px",
+            fontWeight: 800,
+            lineHeight: 1.2,
+          }}
+        >
+          {label}
+        </div>
+        <div
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: "14px",
+            color: active ? "#D4D4D8" : COLORS.MUTED,
+            marginTop: "2px",
+          }}
+        >
+          {file}
+        </div>
+      </div>
+    </button>
+  );
+}
+
+// Slide 22G: What Are AI Skills?
+const Slide22G_D2SkillsConcept: Page = () => {
+  const [selected, setSelected] = useState<"brand" | "pdf" | "code">("brand");
+
+  const activeSkill =
+    selected === "brand"
+      ? {
+          file: "brand-writer/SKILL.md",
+          rule1: "Tone: Short and direct",
+          rule2: "Format: 3-line hook + CTA",
+          rule3: "Ban: Buzzwords and emojis",
+          userAsk: '"Write a launch post for Jacket 01."',
+          result: "Exact brand voice on the first try.",
+          badge: "CONSISTENT VOICE",
+        }
+      : selected === "pdf"
+        ? {
+            file: "pdf-brief/SKILL.md",
+            rule1: "Extract: Top 5 key numbers",
+            rule2: "Format: Executive table",
+            rule3: "Cite: Page number per fact",
+            userAsk: '"Summarize Q3_Report.pdf."',
+            result: "Clean 1-page brief with page citations.",
+            badge: "ZERO RE-PROMPTING",
+          }
+        : {
+            file: "code-review/SKILL.md",
+            rule1: "Check: Security and speed bugs",
+            rule2: "Format: File + line + fix",
+            rule3: "Style: Keep diffs minimal",
+            userAsk: '"Review checkout.ts."',
+            result: "Actionable bug list in seconds.",
+            badge: "TEAM STANDARD",
+          };
+
+  return (
+    <SlideContainer>
+      <SlideHeader
+        tag="2.5 // AI SKILLS"
+        tagColor={COLORS.ACCENT}
+        title="Reusable Playbooks, Not Repeated Prompts."
+        subtitle="Save your best instructions once. The AI loads them only when needed."
+      />
+
+      {/* Top Interactive Skill Switcher */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          gap: "20px",
+          width: "100%",
+        }}
+      >
+        <StaggerItem index={0}>
+          <SkillSelectorTab
+            label="Brand Writer"
+            file="brand-writer/SKILL.md"
+            icon={Wand2}
+            active={selected === "brand"}
+            onClick={() => setSelected("brand")}
+          />
+        </StaggerItem>
+        <StaggerItem index={1}>
+          <SkillSelectorTab
+            label="PDF Brief"
+            file="pdf-brief/SKILL.md"
+            icon={FileText}
+            active={selected === "pdf"}
+            onClick={() => setSelected("pdf")}
+          />
+        </StaggerItem>
+        <StaggerItem index={2}>
+          <SkillSelectorTab
+            label="Code Reviewer"
+            file="code-review/SKILL.md"
+            icon={Code2}
+            active={selected === "code"}
+            onClick={() => setSelected("code")}
+          />
+        </StaggerItem>
+      </div>
+
+      {/* Main Show-Don't-Tell Split */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "0.85fr 1.35fr",
+          gap: "28px",
+          width: "100%",
+        }}
+      >
+        {/* Left: Without Skills */}
+        <StaggerItem index={3}>
+          <div
+            style={{
+              backgroundColor: COLORS.SURFACE,
+              border: `1px solid ${COLORS.BORDER}`,
+              padding: "36px",
+              height: "430px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              boxSizing: "border-box",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <MonoPill color={COLORS.MUTED} bg={COLORS.BG} border={COLORS.BORDER}>
+                WITHOUT SKILLS
+              </MonoPill>
+              <Copy size={28} color={COLORS.MUTED} strokeWidth={1.8} />
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              <div
+                style={{
+                  backgroundColor: COLORS.BG,
+                  border: `1px solid ${COLORS.BORDER}`,
+                  padding: "16px 20px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "14px",
+                }}
+              >
+                <MessageSquare size={22} color={COLORS.MUTED} />
+                <span style={{ fontFamily: FONTS.mono, fontSize: "16px", color: COLORS.MUTED }}>
+                  Chat 1: Paste 200-word rules...
+                </span>
+              </div>
+              <div
+                style={{
+                  backgroundColor: COLORS.BG,
+                  border: `1px solid ${COLORS.BORDER}`,
+                  padding: "16px 20px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "14px",
+                }}
+              >
+                <MessageSquare size={22} color={COLORS.MUTED} />
+                <span style={{ fontFamily: FONTS.mono, fontSize: "16px", color: COLORS.MUTED }}>
+                  Chat 2: Paste 200-word rules...
+                </span>
+              </div>
+              <div
+                style={{
+                  backgroundColor: COLORS.BG,
+                  border: `1px solid ${COLORS.BORDER}`,
+                  padding: "16px 20px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "14px",
+                }}
+              >
+                <MessageSquare size={22} color={COLORS.MUTED} />
+                <span style={{ fontFamily: FONTS.mono, fontSize: "16px", color: COLORS.MUTED }}>
+                  Chat 3: Forget 2 rules → Bad output
+                </span>
+              </div>
+            </div>
+
+            <MonoPill color={COLORS.ACCENT} bg="#FFF0EE" border={COLORS.ACCENT}>
+              SLOW &amp; INCONSISTENT
+            </MonoPill>
+          </div>
+        </StaggerItem>
+
+        {/* Right: With Skills Diagram */}
+        <StaggerItem index={4}>
+          <div
+            style={{
+              backgroundColor: COLORS.BG,
+              border: `2px solid ${COLORS.ACCENT}`,
+              padding: "36px",
+              height: "430px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              boxSizing: "border-box",
+              boxShadow: "0 12px 32px rgba(255, 59, 48, 0.08)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <MonoPill color={COLORS.BG} bg={COLORS.ACCENT} border={COLORS.ACCENT}>
+                WITH SKILL FOLDER
+              </MonoPill>
+              <span
+                style={{
+                  fontFamily: FONTS.mono,
+                  fontSize: "16px",
+                  fontWeight: 700,
+                  color: COLORS.TEXT,
+                }}
+              >
+                {activeSkill.userAsk}
+              </span>
+            </div>
+
+            {/* 3-Node Flow Diagram */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1.15fr 40px 0.8fr 40px 1.05fr",
+                alignItems: "center",
+                gap: "12px",
+              }}
+            >
+              {/* Node 1: SKILL.md File */}
+              <div
+                style={{
+                  backgroundColor: COLORS.SURFACE,
+                  border: `2px solid ${COLORS.TEXT}`,
+                  padding: "20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                  <FolderOpen size={24} color={COLORS.ACCENT} strokeWidth={2} />
+                  <span
+                    style={{
+                      fontFamily: FONTS.mono,
+                      fontSize: "14px",
+                      fontWeight: 800,
+                      color: COLORS.TEXT,
+                    }}
+                  >
+                    {activeSkill.file}
+                  </span>
+                </div>
+                <div
+                  style={{
+                    fontFamily: FONTS.body,
+                    fontSize: "16px",
+                    color: COLORS.TEXT,
+                    lineHeight: 1.45,
+                  }}
+                >
+                  <div>• {activeSkill.rule1}</div>
+                  <div>• {activeSkill.rule2}</div>
+                  <div>• {activeSkill.rule3}</div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <ArrowRight size={28} color={COLORS.ACCENT} strokeWidth={2.5} />
+              </div>
+
+              {/* Node 2: AI Brain */}
+              <div
+                style={{
+                  backgroundColor: COLORS.TEXT,
+                  color: COLORS.BG,
+                  padding: "24px 16px",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "10px",
+                  textAlign: "center",
+                }}
+              >
+                <Brain size={40} color={COLORS.ACCENT} strokeWidth={1.8} />
+                <span
+                  style={{
+                    fontFamily: FONTS.heading,
+                    fontSize: "20px",
+                    fontWeight: 800,
+                  }}
+                >
+                  AI Model
+                </span>
+                <span
+                  style={{
+                    fontFamily: FONTS.mono,
+                    fontSize: "12px",
+                    color: "#A1A1AA",
+                  }}
+                >
+                  AUTO-LOADS
+                </span>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <ArrowRight size={28} color={COLORS.ACCENT} strokeWidth={2.5} />
+              </div>
+
+              {/* Node 3: Result */}
+              <div
+                style={{
+                  backgroundColor: "#FFF0EE",
+                  border: `1px solid ${COLORS.ACCENT}`,
+                  padding: "22px 20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "10px",
+                }}
+              >
+                <CheckCircle size={28} color={COLORS.ACCENT} strokeWidth={2} />
+                <span
+                  style={{
+                    fontFamily: FONTS.heading,
+                    fontSize: "20px",
+                    fontWeight: 800,
+                    color: COLORS.TEXT,
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {activeSkill.result}
+                </span>
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <MonoPill color={COLORS.TEXT} bg={COLORS.SURFACE} border={COLORS.BORDER}>
+                WRITE ONCE → USE EVERYWHERE
+              </MonoPill>
+              <MonoPill color={COLORS.BG} bg={COLORS.TEXT} border={COLORS.TEXT}>
+                {activeSkill.badge}
+              </MonoPill>
+            </div>
+          </div>
+        </StaggerItem>
+      </div>
+    </SlideContainer>
+  );
+};
+
+// Helper: App / Tool Node Box for Slide 22H
+function McpNodeBox({
+  label,
+  icon: Icon,
+  accent = COLORS.TEXT,
+  highlighted = false,
+}: {
+  label: string;
+  icon: LucideIcon;
+  accent?: string;
+  highlighted?: boolean;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "16px",
+        padding: "16px 22px",
+        backgroundColor: COLORS.BG,
+        border: `2px solid ${highlighted ? accent : COLORS.BORDER}`,
+        height: "74px",
+        boxSizing: "border-box",
+        transition: "border-color 300ms ease",
+      }}
+    >
+      <Icon size={26} color={accent} strokeWidth={2} />
+      <span
+        style={{
+          fontFamily: FONTS.heading,
+          fontSize: "22px",
+          fontWeight: 800,
+          color: COLORS.TEXT,
+        }}
+      >
+        {label}
+      </span>
+    </div>
+  );
+}
+
+// Slide 22H: What Is MCP? (One Standard Port)
+const Slide22H_D2McpConcept: Page = () => {
+  const [useMcp, setUseMcp] = useState(true);
+
+  return (
+    <SlideContainer>
+      <SlideHeader
+        tag="2.5 // MODEL CONTEXT PROTOCOL (MCP)"
+        tagColor={COLORS.ACCENT_2}
+        title="One Standard Port for Every AI Tool."
+        subtitle="Connect any AI app to your real tools and data with one protocol."
+      />
+
+      {/* Interactive Toggle Bar */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          width: "100%",
+        }}
+      >
+        <div style={{ display: "flex", gap: "12px" }}>
+          <button
+            type="button"
+            onClick={() => setUseMcp(false)}
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "16px",
+              fontWeight: 700,
+              padding: "12px 24px",
+              border: `2px solid ${!useMcp ? COLORS.ACCENT : COLORS.BORDER}`,
+              backgroundColor: !useMcp ? COLORS.ACCENT : COLORS.SURFACE,
+              color: !useMcp ? COLORS.BG : COLORS.TEXT,
+              cursor: "pointer",
+              transition: "all 200ms ease",
+            }}
+          >
+            BEFORE: CUSTOM WIRES (12)
+          </button>
+          <button
+            type="button"
+            onClick={() => setUseMcp(true)}
+            style={{
+              fontFamily: FONTS.mono,
+              fontSize: "16px",
+              fontWeight: 700,
+              padding: "12px 24px",
+              border: `2px solid ${useMcp ? COLORS.ACCENT_2 : COLORS.BORDER}`,
+              backgroundColor: useMcp ? COLORS.ACCENT_2 : COLORS.SURFACE,
+              color: useMcp ? COLORS.BG : COLORS.TEXT,
+              cursor: "pointer",
+              transition: "all 200ms ease",
+            }}
+          >
+            WITH MCP: ONE STANDARD (1)
+          </button>
+        </div>
+
+        <MonoPill
+          color={useMcp ? COLORS.ACCENT_2 : COLORS.ACCENT}
+          bg={useMcp ? "#EFF6FF" : "#FFF0EE"}
+          border={useMcp ? COLORS.ACCENT_2 : COLORS.ACCENT}
+        >
+          {useMcp ? "PLUG & PLAY ARCHITECTURE" : "M × N INTEGRATION MESS"}
+        </MonoPill>
+      </div>
+
+      {/* Visual Architecture Diagram */}
+      <div
+        style={{
+          backgroundColor: COLORS.SURFACE,
+          border: `1px solid ${COLORS.BORDER}`,
+          padding: "32px 44px",
+          width: "100%",
+          boxSizing: "border-box",
+          display: "grid",
+          gridTemplateColumns: "290px 1fr 290px",
+          alignItems: "center",
+          gap: "0px",
+          height: "390px",
+        }}
+      >
+        {/* Left Column: AI Apps (Hosts) */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          <McpNodeBox label="Claude" icon={Bot} accent={COLORS.TEXT} highlighted={useMcp} />
+          <McpNodeBox label="ChatGPT" icon={Sparkles} accent={COLORS.TEXT} highlighted={useMcp} />
+          <McpNodeBox label="Code Editor" icon={Code} accent={COLORS.TEXT} highlighted={useMcp} />
+        </div>
+
+        {/* Center SVG Wires + MCP Hub */}
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            height: "326px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <svg
+            viewBox="0 0 600 326"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              overflow: "visible",
+            }}
+          >
+            {/* Tangled M x N Lines (Before) */}
+            <g
+              style={{
+                opacity: useMcp ? 0 : 1,
+                transition: "opacity 320ms ease",
+              }}
+            >
+              <line x1="0" y1="52" x2="600" y2="37" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="52" x2="600" y2="121" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="52" x2="600" y2="205" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="52" x2="600" y2="289" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+
+              <line x1="0" y1="163" x2="600" y2="37" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="163" x2="600" y2="121" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="163" x2="600" y2="205" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="163" x2="600" y2="289" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+
+              <line x1="0" y1="274" x2="600" y2="37" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="274" x2="600" y2="121" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="274" x2="600" y2="205" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+              <line x1="0" y1="274" x2="600" y2="289" stroke={COLORS.ACCENT} strokeWidth="2.5" strokeDasharray="6 6" />
+            </g>
+
+            {/* Clean MCP Hub Lines (After) */}
+            <g
+              style={{
+                opacity: useMcp ? 1 : 0,
+                transition: "opacity 320ms ease",
+              }}
+            >
+              <path d="M 0 52 C 120 52, 130 163, 210 163" fill="none" stroke={COLORS.ACCENT_2} strokeWidth="3.5" />
+              <path d="M 0 163 L 210 163" fill="none" stroke={COLORS.ACCENT_2} strokeWidth="3.5" />
+              <path d="M 0 274 C 120 274, 130 163, 210 163" fill="none" stroke={COLORS.ACCENT_2} strokeWidth="3.5" />
+
+              <path d="M 390 163 C 470 163, 480 37, 600 37" fill="none" stroke={COLORS.ACCENT_2} strokeWidth="3.5" />
+              <path d="M 390 163 C 470 163, 480 121, 600 121" fill="none" stroke={COLORS.ACCENT_2} strokeWidth="3.5" />
+              <path d="M 390 163 C 470 163, 480 205, 600 205" fill="none" stroke={COLORS.ACCENT_2} strokeWidth="3.5" />
+              <path d="M 390 163 C 470 163, 480 289, 600 289" fill="none" stroke={COLORS.ACCENT_2} strokeWidth="3.5" />
+            </g>
+          </svg>
+
+          {/* Center Hub Badge */}
+          <div
+            style={{
+              position: "relative",
+              zIndex: 2,
+              width: "184px",
+              height: "152px",
+              backgroundColor: useMcp ? COLORS.ACCENT_2 : COLORS.BG,
+              border: `3px solid ${useMcp ? COLORS.ACCENT_2 : COLORS.ACCENT}`,
+              color: useMcp ? COLORS.BG : COLORS.ACCENT,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+              boxShadow: useMcp
+                ? "0 16px 36px rgba(37, 99, 235, 0.25)"
+                : "0 8px 20px rgba(255, 59, 48, 0.12)",
+              transform: useMcp ? "scale(1)" : "scale(0.92)",
+              transition: "all 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+            }}
+          >
+            {useMcp ? (
+              <Plug size={44} color={COLORS.BG} strokeWidth={2.2} />
+            ) : (
+              <AlertTriangle size={40} color={COLORS.ACCENT} strokeWidth={2.2} />
+            )}
+            <span
+              style={{
+                fontFamily: FONTS.heading,
+                fontSize: "28px",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+              }}
+            >
+              {useMcp ? "MCP" : "12 APIs"}
+            </span>
+            <span
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: "12px",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+              }}
+            >
+              {useMcp ? "UNIVERSAL PORT" : "HARD TO MAINTAIN"}
+            </span>
+          </div>
+        </div>
+
+        {/* Right Column: External Tools (Servers) */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <McpNodeBox label="Gmail" icon={Mail} accent={COLORS.ACCENT_2} highlighted={useMcp} />
+          <McpNodeBox label="Calendar" icon={Calendar} accent={COLORS.ACCENT_2} highlighted={useMcp} />
+          <McpNodeBox label="Notion" icon={FileText} accent={COLORS.ACCENT_2} highlighted={useMcp} />
+          <McpNodeBox label="Database" icon={Database} accent={COLORS.ACCENT_2} highlighted={useMcp} />
+        </div>
+      </div>
+
+      {/* Bottom 3-Part Legend */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          gap: "20px",
+          width: "100%",
+        }}
+      >
+        <div
+          style={{
+            backgroundColor: COLORS.BG,
+            border: `1px solid ${COLORS.BORDER}`,
+            padding: "18px 24px",
+            display: "flex",
+            alignItems: "center",
+            gap: "14px",
+          }}
+        >
+          <span style={{ fontFamily: FONTS.mono, fontSize: "20px", fontWeight: 800, color: COLORS.MUTED }}>
+            01
+          </span>
+          <span style={{ fontFamily: FONTS.body, fontSize: "20px", fontWeight: 600 }}>
+            AI App asks for data or action
+          </span>
+        </div>
+        <div
+          style={{
+            backgroundColor: COLORS.BG,
+            border: `1px solid ${COLORS.ACCENT_2}`,
+            padding: "18px 24px",
+            display: "flex",
+            alignItems: "center",
+            gap: "14px",
+          }}
+        >
+          <span style={{ fontFamily: FONTS.mono, fontSize: "20px", fontWeight: 800, color: COLORS.ACCENT_2 }}>
+            02
+          </span>
+          <span style={{ fontFamily: FONTS.body, fontSize: "20px", fontWeight: 600 }}>
+            MCP translates into one format
+          </span>
+        </div>
+        <div
+          style={{
+            backgroundColor: COLORS.BG,
+            border: `1px solid ${COLORS.BORDER}`,
+            padding: "18px 24px",
+            display: "flex",
+            alignItems: "center",
+            gap: "14px",
+          }}
+        >
+          <span style={{ fontFamily: FONTS.mono, fontSize: "20px", fontWeight: 800, color: COLORS.MUTED }}>
+            03
+          </span>
+          <span style={{ fontFamily: FONTS.body, fontSize: "20px", fontWeight: 600 }}>
+            Your tool executes safely
+          </span>
+        </div>
+      </div>
+    </SlideContainer>
+  );
+};
+
+// Helper: Interactive Example Tab for Slide 22I
+function McpExampleCard({
+  title,
+  toolName,
+  icon: Icon,
+  active,
+  onClick,
+}: {
+  title: string;
+  toolName: string;
+  icon: LucideIcon;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "16px",
+        padding: "18px 24px",
+        backgroundColor: active ? COLORS.ACCENT_2 : COLORS.SURFACE,
+        color: active ? COLORS.BG : COLORS.TEXT,
+        border: `2px solid ${active ? COLORS.ACCENT_2 : COLORS.BORDER}`,
+        cursor: "pointer",
+        textAlign: "left",
+        transition: "all 220ms ease",
+        width: "100%",
+        boxSizing: "border-box",
+      }}
+    >
+      <Icon size={28} color={active ? COLORS.BG : COLORS.ACCENT_2} strokeWidth={2} />
+      <div>
+        <div style={{ fontFamily: FONTS.heading, fontSize: "21px", fontWeight: 800 }}>
+          {title}
+        </div>
+        <div
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: "13px",
+            color: active ? "#DBEAFE" : COLORS.MUTED,
+            marginTop: "2px",
+          }}
+        >
+          {toolName}
+        </div>
+      </div>
+    </button>
+  );
+}
+
+// Helper: Pipeline Stage Box for Slide 22I
+function McpPipelineBox({
+  stepNum,
+  label,
+  content,
+  sub,
+  icon: Icon,
+  lit,
+  accent,
+}: {
+  stepNum: string;
+  label: string;
+  content: string;
+  sub: string;
+  icon: LucideIcon;
+  lit: boolean;
+  accent: string;
+}) {
+  return (
+    <div
+      style={{
+        backgroundColor: lit ? COLORS.BG : COLORS.SURFACE,
+        border: `2px solid ${lit ? accent : COLORS.BORDER}`,
+        padding: "32px",
+        height: "310px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        boxSizing: "border-box",
+        opacity: lit ? 1 : 0.45,
+        transform: lit ? "translateY(0)" : "translateY(6px)",
+        boxShadow: lit ? "0 10px 28px rgba(9, 9, 11, 0.06)" : "none",
+        transition: "all 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <MonoPill
+          color={lit ? COLORS.BG : COLORS.MUTED}
+          bg={lit ? accent : COLORS.BG}
+          border={lit ? accent : COLORS.BORDER}
+        >
+          {stepNum} // {label}
+        </MonoPill>
+        <Icon size={32} color={lit ? accent : COLORS.MUTED} strokeWidth={2} />
+      </div>
+
+      <div
+        style={{
+          fontFamily: FONTS.heading,
+          fontSize: "26px",
+          fontWeight: 800,
+          lineHeight: 1.25,
+          color: COLORS.TEXT,
+        }}
+      >
+        {content}
+      </div>
+
+      <div
+        style={{
+          fontFamily: FONTS.mono,
+          fontSize: "15px",
+          color: COLORS.MUTED,
+          borderTop: `1px solid ${COLORS.BORDER}`,
+          paddingTop: "14px",
+        }}
+      >
+        {sub}
+      </div>
+    </div>
+  );
+}
+
+// Slide 22I: MCP in Action (Interactive Real-World Examples)
+const Slide22I_D2McpExamples: Page = () => {
+  const isActive = useIsActivePage();
+  const [example, setExample] = useState<"calendar" | "notion" | "sheets">("calendar");
+  const [stage, setStage] = useState<number>(isActive ? 3 : 3);
+  const [runId, setRunId] = useState(0);
+
+  useEffect(() => {
+    if (!isActive) {
+      setStage(3);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStage(3);
+      return;
+    }
+    setStage(1);
+    const t1 = window.setTimeout(() => setStage(2), 650);
+    const t2 = window.setTimeout(() => setStage(3), 1350);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [isActive, example, runId]);
+
+  const data =
+    example === "calendar"
+      ? {
+          ask: '"Book a call with Sara tomorrow."',
+          askSub: "Natural language in your AI chat",
+          mcpCall: "calendar.findSlot() + gmail.sendInvite()",
+          mcpSub: "MCP Server: Google Workspace",
+          done: "Booked for 2:00 PM & invite sent.",
+          doneSub: "Zero tabs opened. Real action done.",
+          toolIcon: Calendar,
+        }
+      : example === "notion"
+        ? {
+            ask: '"Turn my Q3 notes into tasks."',
+            askSub: "Natural language in your AI chat",
+            mcpCall: "notion.readPages() → notion.addTasks()",
+            mcpSub: "MCP Server: Notion Workspace",
+            done: "Read 3 pages & created 6 checklist items.",
+            doneSub: "Direct read + write in Notion.",
+            toolIcon: FileText,
+          }
+        : {
+            ask: '"How many orders came in today?"',
+            askSub: "Natural language in your AI chat",
+            mcpCall: "sheets.queryRows(date = today)",
+            mcpSub: "MCP Server: Google Sheets",
+            done: "14 new orders totaling $2,140.",
+            doneSub: "Live numbers, zero hallucinations.",
+            toolIcon: Table,
+          };
+
+  return (
+    <SlideContainer>
+      <SlideHeader
+        tag="2.5 // MCP IN ACTION"
+        tagColor={COLORS.ACCENT_2}
+        title="Let AI Read and Act on Your Real Apps."
+        subtitle="Select an example to watch the 3-step MCP flow."
+      />
+
+      {/* Top Interactive Example Tabs + Replay */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr auto",
+          gap: "16px",
+          width: "100%",
+          alignItems: "stretch",
+        }}
+      >
+        <McpExampleCard
+          title="Calendar & Mail"
+          toolName="MCP: GOOGLE WORKSPACE"
+          icon={Calendar}
+          active={example === "calendar"}
+          onClick={() => setExample("calendar")}
+        />
+        <McpExampleCard
+          title="Notion Notes"
+          toolName="MCP: NOTION"
+          icon={FileText}
+          active={example === "notion"}
+          onClick={() => setExample("notion")}
+        />
+        <McpExampleCard
+          title="Live Sales Sheet"
+          toolName="MCP: GOOGLE SHEETS"
+          icon={Table}
+          active={example === "sheets"}
+          onClick={() => setExample("sheets")}
+        />
+        <button
+          type="button"
+          onClick={() => setRunId((n) => n + 1)}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            padding: "0 24px",
+            backgroundColor: COLORS.BG,
+            border: `2px solid ${COLORS.TEXT}`,
+            color: COLORS.TEXT,
+            fontFamily: FONTS.mono,
+            fontSize: "15px",
+            fontWeight: 800,
+            cursor: "pointer",
+          }}
+        >
+          <RotateCcw size={18} />
+          REPLAY
+        </button>
+      </div>
+
+      {/* Animated 3-Step Flow */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 48px 1fr 48px 1fr",
+          gap: "12px",
+          alignItems: "center",
+          width: "100%",
+        }}
+      >
+        <McpPipelineBox
+          stepNum="01"
+          label="YOU ASK"
+          content={data.ask}
+          sub={data.askSub}
+          icon={MessageSquare}
+          lit={stage >= 1}
+          accent={COLORS.TEXT}
+        />
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <ArrowRight
+            size={32}
+            color={stage >= 2 ? COLORS.ACCENT_2 : COLORS.BORDER}
+            strokeWidth={2.5}
+            style={{ transition: "color 280ms ease" }}
+          />
+        </div>
+
+        <McpPipelineBox
+          stepNum="02"
+          label="MCP CONNECTS"
+          content={data.mcpCall}
+          sub={data.mcpSub}
+          icon={Plug}
+          lit={stage >= 2}
+          accent={COLORS.ACCENT_2}
+        />
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <ArrowRight
+            size={32}
+            color={stage >= 3 ? COLORS.ACCENT : COLORS.BORDER}
+            strokeWidth={2.5}
+            style={{ transition: "color 280ms ease" }}
+          />
+        </div>
+
+        <McpPipelineBox
+          stepNum="03"
+          label="REAL RESULT"
+          content={data.done}
+          sub={data.doneSub}
+          icon={CheckCircle}
+          lit={stage >= 3}
+          accent={COLORS.ACCENT}
+        />
+      </div>
+    </SlideContainer>
+  );
+};
+
+// Slide 22J: Skills vs. MCP (Knowledge Meets Action)
+const Slide22J_D2SkillsVsMcp: Page = () => {
+  const [comboActive, setComboActive] = useState(true);
+
+  return (
+    <SlideContainer>
+      <SlideHeader
+        tag="2.5 // THE MENTAL MODEL"
+        tagColor={COLORS.ACCENT}
+        title="Skills Teach How. MCP Gives Hands."
+        subtitle="Combine both to turn a chatbot into a real assistant."
+      />
+
+      {/* Two Clear Comparison Cards */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "28px",
+          width: "100%",
+        }}
+      >
+        <StaggerItem index={0}>
+          <div
+            style={{
+              backgroundColor: COLORS.BG,
+              border: `2px solid ${comboActive ? COLORS.ACCENT : COLORS.BORDER}`,
+              padding: "36px 40px",
+              height: "310px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              boxSizing: "border-box",
+              boxShadow: comboActive
+                ? "0 12px 28px rgba(255, 59, 48, 0.09)"
+                : "none",
+              transition: "all 300ms ease",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <MonoPill color={COLORS.BG} bg={COLORS.ACCENT} border={COLORS.ACCENT}>
+                SKILLS // THE PLAYBOOK
+              </MonoPill>
+              <BookOpen size={42} color={COLORS.ACCENT} strokeWidth={1.8} />
+            </div>
+
+            <div>
+              <h3
+                style={{
+                  margin: "0 0 8px 0",
+                  fontFamily: FONTS.heading,
+                  fontSize: "40px",
+                  fontWeight: 800,
+                }}
+              >
+                How to do the work
+              </h3>
+              <p
+                style={{
+                  margin: 0,
+                  fontFamily: FONTS.body,
+                  fontSize: "22px",
+                  color: COLORS.MUTED,
+                }}
+              >
+                Rules, style guides, and step-by-step workflows.
+              </p>
+            </div>
+
+            <div
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: "16px",
+                color: COLORS.TEXT,
+                backgroundColor: COLORS.SURFACE,
+                padding: "12px 16px",
+                border: `1px solid ${COLORS.BORDER}`,
+              }}
+            >
+              Example: &quot;Weekly Report Rules (SKILL.md)&quot;
+            </div>
+          </div>
+        </StaggerItem>
+
+        <StaggerItem index={1}>
+          <div
+            style={{
+              backgroundColor: COLORS.BG,
+              border: `2px solid ${comboActive ? COLORS.ACCENT_2 : COLORS.BORDER}`,
+              padding: "36px 40px",
+              height: "310px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              boxSizing: "border-box",
+              boxShadow: comboActive
+                ? "0 12px 28px rgba(37, 99, 235, 0.09)"
+                : "none",
+              transition: "all 300ms ease",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <MonoPill color={COLORS.BG} bg={COLORS.ACCENT_2} border={COLORS.ACCENT_2}>
+                MCP // THE HANDS
+              </MonoPill>
+              <Plug size={42} color={COLORS.ACCENT_2} strokeWidth={1.8} />
+            </div>
+
+            <div>
+              <h3
+                style={{
+                  margin: "0 0 8px 0",
+                  fontFamily: FONTS.heading,
+                  fontSize: "40px",
+                  fontWeight: 800,
+                }}
+              >
+                What tools to touch
+              </h3>
+              <p
+                style={{
+                  margin: 0,
+                  fontFamily: FONTS.body,
+                  fontSize: "22px",
+                  color: COLORS.MUTED,
+                }}
+              >
+                Live connections to apps, files, and databases.
+              </p>
+            </div>
+
+            <div
+              style={{
+                fontFamily: FONTS.mono,
+                fontSize: "16px",
+                color: COLORS.TEXT,
+                backgroundColor: COLORS.SURFACE,
+                padding: "12px 16px",
+                border: `1px solid ${COLORS.BORDER}`,
+              }}
+            >
+              Example: &quot;Google Sheets + Gmail MCP&quot;
+            </div>
+          </div>
+        </StaggerItem>
+      </div>
+
+      {/* Interactive Combined Formula Strip */}
+      <StaggerItem index={2}>
+        <div
+          style={{
+            backgroundColor: comboActive ? COLORS.TEXT : COLORS.SURFACE,
+            color: comboActive ? COLORS.BG : COLORS.TEXT,
+            border: `2px solid ${COLORS.TEXT}`,
+            padding: "28px 36px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "24px",
+            transition: "all 320ms ease",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "nowrap" }}>
+            <MonoPill color={COLORS.BG} bg={COLORS.ACCENT} border={COLORS.ACCENT}>
+              REPORT SKILL
+            </MonoPill>
+            <Plus size={24} color={comboActive ? COLORS.BG : COLORS.TEXT} strokeWidth={2.5} />
+            <MonoPill color={COLORS.BG} bg={COLORS.ACCENT_2} border={COLORS.ACCENT_2}>
+              SHEETS + GMAIL MCP
+            </MonoPill>
+            <ArrowRight size={26} color={comboActive ? COLORS.BG : COLORS.TEXT} strokeWidth={2.5} />
+            <span
+              style={{
+                fontFamily: FONTS.heading,
+                fontSize: "26px",
+                fontWeight: 800,
+              }}
+            >
+              {comboActive
+                ? "AI reads live sales and emails the exact weekly report."
+                : "Click Combine to see Skills + MCP work together."}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setComboActive((v) => !v)}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              padding: "12px 22px",
+              backgroundColor: comboActive ? COLORS.BG : COLORS.ACCENT,
+              color: comboActive ? COLORS.TEXT : COLORS.BG,
+              border: "none",
+              fontFamily: FONTS.mono,
+              fontSize: "15px",
+              fontWeight: 800,
+              cursor: "pointer",
+              flexShrink: 0,
+            }}
+          >
+            <Play size={16} />
+            {comboActive ? "RESET" : "COMBINE"}
+          </button>
+        </div>
+      </StaggerItem>
+    </SlideContainer>
+  );
+};
 
 // ---------------------------------------------------------------------------
 // Staggered Entrance Helper (Day 03 & Day 04)
@@ -13514,9 +14775,6 @@ export const notes: string[] = [
   // 3: Audience Filter
   "Set expectations early: no theoretical math or get-rich schemes. We focus entirely on production systems for builders and operators.",
 
-  // 3B: Multiplier Rule
-  "Slide the skill meter from 0 to 10. Emphasize the multiplier rule: zero skill times AI equals zero. Real skill times AI produces 10x leverage.",
-
   // 4: Day 1 Topic Roadmap
   "Today we begin Day 1: Mindset & Leverage. Notice our highlighted position on the 5-day track.",
 
@@ -13544,11 +14802,14 @@ export const notes: string[] = [
   // 8: Leverage Equation & Iron Triangle
   "Classical engineering forced you to pick two between speed, cost, and quality. With AI, you can build much larger projects and unlock all three: fast, low-cost, and high quality.",
 
+  // 9B: Part 02 Divider
+  "Move into practical value creation. Frame the next slides around clear before-and-after economics instead of hype.",
+
   // 9: Mindset
   "Stop using single chat prompts for individual emails, images, and functions. Build autonomous pipelines like automated content engines and lead-routing webhooks that run 24 hours a day without you.",
 
-  // 9B: Part 02 Divider
-  "Move into practical value creation. Frame the next slides around clear before-and-after economics instead of hype.",
+  // 3B: Multiplier Rule
+  "Slide the skill meter from 0 to 10. Emphasize the multiplier rule: zero skill times AI equals zero. Real skill times AI produces 10x leverage.",
 
   // 10: Revenue Models (Merged with Capture Your Share)
   "You do not need to build data centers to benefit from trillions flowing into AI. Take your piece at the application layer through four practical models: freelance service arbitrage, B2B n8n automation, internal cost reduction, and digital micro-assets. Ask students which track they want to focus on this week.",
@@ -13609,6 +14870,18 @@ export const notes: string[] = [
 
   // 22F (Section 2.4.5): NotebookLM Study Power-Ups
   "Turn dry PDFs into interactive study kits in one click: audio podcasts you can interrupt, mind maps, flashcards, and study guides.",
+
+  // 22G (Section 2.5.1): AI Skills Concept
+  "Stop pasting the same long prompt in every chat. Save your instructions once inside a SKILL.md folder. Click through the three examples to show how the AI loads the right playbook automatically.",
+
+  // 22H (Section 2.5.2): What Is MCP?
+  "MCP is one standard port for AI tools. Toggle between Before and With MCP to show how one universal protocol replaces custom wires between AI apps and tools like Gmail, Calendar, Notion, and databases.",
+
+  // 22I (Section 2.5.3): MCP in Action
+  "Click each real-world example to watch MCP connect your chat to live tools: booking a call in Calendar, turning Notion notes into tasks, or reading live sales numbers from Google Sheets.",
+
+  // 22J (Section 2.5.4): Skills vs. MCP
+  "Keep this simple mental model: Skills teach the AI how to do the work, and MCP gives the AI hands to touch your real apps. Combine both to automate complete tasks.",
 
   // 23: Day 3 Topic Roadmap
   "Welcome to Day 3: AI Creation Studio. Today, connect an LLM, Image AI, and Lovable to build a live brand.",
@@ -13737,7 +15010,6 @@ export default [
   Slide0_Instructor,
   Slide2_Deliverables,
   Slide3_Audience,
-  Slide3B_MultiplierRule,
 
   // Day 01: AI Leverage, Economics, and Revenue Generation
   Slide4_D1Roadmap,
@@ -13749,8 +15021,9 @@ export default [
   Slide7_PhysicalScale,
   Slide7B_EconomicEquation,
   Slide8_LeverageEquation,
-  Slide9_ConsumerVsBuilder,
   Slide9B_Part2Divider,
+  Slide9_ConsumerVsBuilder,
+  Slide3B_MultiplierRule,
   Slide10_RevenueModels,
   Slide11_ArbitrageMargin,
   Slide12_LiveDemo,
@@ -13773,6 +15046,10 @@ export default [
   Slide22D_D2ActiveRecall,
   Slide22E_D2NotebookLM,
   Slide22F_D2StudyKits,
+  Slide22G_D2SkillsConcept,
+  Slide22H_D2McpConcept,
+  Slide22I_D2McpExamples,
+  Slide22J_D2SkillsVsMcp,
 
   // Day 03: AI Creation Studio — Brand, Visuals, and Website
   Slide23_D3Roadmap,
